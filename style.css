@@ -1,0 +1,243 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #e91e63, #ff69b4, #ffb6c1, #fce4ec);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* LANDING PAGE */
+.landing {
+  text-align: center;
+  position: relative; /* required for floating hearts */
+  z-index: 10; /* keep landing hearts above background but below panel */
+}
+
+.landing h1 {
+  font-weight: 500;
+  letter-spacing: 2px;
+  margin-top: 64px;    /* added */
+  margin-bottom: 40px; /* reduced to keep spacing balanced */
+  color: #ad1457;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.show-btn {
+  padding: 15px 40px;
+  border: 3px solid #e91e63;
+  background: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  color: #e91e63;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.show-btn:hover {
+  background: #e91e63;
+  color: #fff;
+}
+
+/* Floating hearts positioned above the heading so they don't overlap text */
+.landing .floating-hearts {
+  position: absolute;
+  top: 12px;               /* placed above the h1 */
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  z-index: 2;
+}
+
+.landing .heart {
+  display: inline-block;
+  font-size: 44px;
+  line-height: 1;
+  transform-origin: center;
+  animation: floatUp 2.8s ease-in-out infinite;
+  will-change: transform, opacity;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+/* Staggered delays for a pleasant flow */
+.landing .heart:nth-child(1) { animation-delay: 0s; }
+.landing .heart:nth-child(2) { animation-delay: 0.35s; transform: translateY(8px); }
+.landing .heart:nth-child(3) { animation-delay: 0.7s; transform: translateY(14px); }
+
+/* reuse existing keyframes */
+@keyframes floatUp {
+  0%   { transform: translateY(0) scale(1); opacity: 1; }
+  40%  { transform: translateY(-18px) scale(1.05); opacity: 1; }
+  80%  { transform: translateY(-40px) scale(0.95); opacity: 0.85; }
+  100% { transform: translateY(-70px) scale(0.8); opacity: 0; }
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .landing .heart { animation: none; opacity: 0.95; transform: translateY(-10px); }
+}
+
+/* slightly smaller hearts and adjusted spacing on small screens */
+@media (max-width: 420px) {
+  .landing .heart {
+    font-size: 34px;
+  }
+  .landing h1 {
+    margin-top: 80px;
+    font-size: 20px;
+  }
+  .landing .floating-hearts { top: 8px; }
+}
+
+/* CARD PANEL */
+.panel {
+  display: none;
+  width: 100%;
+  max-width: 1800px;
+  text-align: center;
+  background-image: url('bg1.jpg');
+  background-size: cover;
+  background-position: center;
+  padding: 40px;
+  border-radius: 1px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+  position: relative;
+}
+
+.panel h2 {
+  border: 3px solid #e91e63;
+  display: inline-block;
+  padding: 10px 40px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  background: #fce4ec;
+  color: #e91e63;
+}
+
+.panel p {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 3px solid #e91e63;
+  padding: 10px 40px;
+  border-radius: 12px;
+  background: #fce4ec;
+  color: #e91e63;
+  margin: 0;
+  max-width: calc(100% - 160px); /* leave room for back button */
+  box-sizing: border-box;
+}
+
+/* Back button in lower-right of the panel */
+.panel-back-btn {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  padding: 10px 14px;
+  border: none;
+  background: #e91e63;
+  color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.12);
+  transition: transform 0.15s ease, opacity 0.15s ease;
+  z-index: 5;
+}
+
+.panel-back-btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.95;
+}
+
+/* optional small-screen tweak */
+@media (max-width: 420px) {
+  .panel-back-btn { right: 12px; bottom: 12px; padding: 8px 10px; }
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  justify-items: center;
+}
+
+.cards.bottom {
+  grid-template-columns: repeat(2, 1fr);
+  margin-top: 40px;
+}
+
+/* FLIP CARD */
+.card {
+  width: 459px;
+  height: 350px;
+  perspective: 1000px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+.card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+}
+
+.card.flip .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border: 4px solid #e91e63;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #fff, #f8bbd9);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.card-front img {
+  width:100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.card-back {
+  transform: rotateY(180deg);
+  padding: 20px;
+  text-align: center;
+  font-size: 30px;
+  color: #ad1457;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cards.bottom {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valentine E-Card</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- LANDING PAGE -->
+  <div class="landing" id="landing">
+    <div class="floating-hearts" aria-hidden="true">
+      <span class="heart">❤️</span>
+      <span class="heart">💖</span>
+      <span class="heart">💕</span>
+    </div>
+
+    <h1>VALENTINES DAY ECARD</h1>
+    <button class="show-btn" onclick="showCards()">CLICK TO SHOW THE CARDS</button>
+  </div>
+
+  <!-- CARD PANEL -->
+  <div class="panel" id="panel">
+    <h2>VALENTINE ECARDS</h2>
+    <p>Please open the card by clicking it ❤️</p>
+
+    <div class="cards">
+      <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <img src="v1.jpg" alt="Card 1" />
+          </div>
+          <div class="card-face card-back">
+            <p>Happy Valentine’s Day ❤️<br>You make my world brighter.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <img src="v2.jpg" alt="Card 2" />
+          </div>
+          <div class="card-face card-back">
+            <p>You are loved more than you know 💕</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <img src="v3.jpg" alt="Card 3" />
+          </div>
+          <div class="card-face card-back">
+            <p>Every day feels special with you 🌹</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cards bottom">
+      <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <img src="v4.jpg" alt="Card 4" />
+          </div>
+          <div class="card-face card-back">
+            <p>You hold my heart forever 💖</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <img src="v5.jpg" alt="Card 5" />
+          </div>
+          <div class="card-face card-back">
+            <p>Forever starts with you 💌</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-panel">
+      <button class="panel-back-btn" id="panelBack" aria-label="Back">← Back</button>
+    </div>
+  </div>
+
+  <script>
+    function showCards() {
+      document.getElementById('landing').style.display = 'none';
+      document.getElementById('panel').style.display = 'block';
+    }
+
+    function flipCard(card) {
+      card.classList.toggle('flip');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const landing = document.querySelector('.landing');
+      const panel = document.querySelector('.panel');
+      const backBtn = document.getElementById('panelBack');
+
+      if (!landing || !panel || !backBtn) return;
+
+      backBtn.addEventListener('click', () => {
+        panel.style.display = 'none';
+        landing.style.display = 'block';
+        landing.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
